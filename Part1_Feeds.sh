@@ -1,0 +1,31 @@
+#!/bin/bash
+#
+# 文件名字: Part1_Feeds.sh
+# 文件说明: 添加软件源 (更新软件源之前执行)
+# 使用说明: 把对应注释 "#" 去掉即可启用功能，按需修改或添加参数
+#
+# Copyright (c) 2026 frostcypress
+#
+
+# 清空原有软件源配置（彻底清空）
+> feeds.conf.default
+
+# LEDE (master)
+# cat >> feeds.conf.default << EOF
+# src-git packages https://github.com/coolsnowwolf/packages.git
+# src-git luci https://github.com/coolsnowwolf/luci.git;openwrt-25.12
+# src-git routing https://github.com/coolsnowwolf/routing.git
+# src-git telephony https://github.com/coolsnowwolf/telephony.git
+# src-git helloworld https://github.com/fw876/helloworld.git
+# EOF
+
+# immortalwrt (openwrt-25.12)
+cat >> feeds.conf.default << EOF
+src-git packages https://github.com/immortalwrt/packages.git;openwrt-25.12
+src-git luci https://github.com/immortalwrt/luci.git;openwrt-25.12
+src-git routing https://github.com/openwrt/routing.git;openwrt-25.12
+src-git telephony https://github.com/openwrt/telephony.git;openwrt-25.12
+src-git video https://github.com/openwrt/video.git;openwrt-25.12
+src-git bandix_plus_backend https://github.com/timsaya/openwrt-bandix-plus.git
+src-git luci_bandix_plus_frontend https://github.com/timsaya/luci-app-bandix-plus.git
+EOF
